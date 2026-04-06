@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CommonGround — 33 Cottage St</title>
+  <meta name="description" content="Tenant portal for 33 Cottage St" />
+  <meta name="theme-color" content="#0D1117" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CommonGround" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0D1117; font-family: 'DM Sans', sans-serif; color: #E8ECF4; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #2A3F30; border-radius: 2px; }
+    input::placeholder, textarea::placeholder { color: #6A8070; }
+    input, textarea, button { font-family: 'DM Sans', sans-serif !important; }
+    #root { min-height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    const T = {
+      bg:"#0D1117",surface:"#111A14",card:"#162019",border:"#1E3024",
+      green:"#3EC98E",greenGlow:"#3EC98E28",greenDim:"#3EC98E15",
+      gold:"#F5C542",red:"#F76F6F",text:"#E8ECF4",muted:"#6A8070",faint:"#2A3F30",
+      font:"'DM Sans', sans-serif",serif:"'Fraunces', serif",
+    };
+
+    const CGMark = ({ size=36 }) => (
+      <svg width={size} height={size} viewBox="0 0 80 80" fill="none">
+        <rect x="10" y="56" width="60" height="4" rx="2" fill={T.green} opacity="0.35"/>
+        <rect x="12" y="28" width="18" height="28" rx="3" stroke={T.green} strokeWidth="1.8" fill="none" opacity="0.55"/>
+        <rect x="31" y="14" width="18" height="42" rx="3" fill={T.green} opacity="0.15"/>
+        <rect x="31" y="14" width="18" height="42" rx="3" stroke={T.green} strokeWidth="2.2" fill="none"/>
+        <rect x="50" y="34" width="18" height="22" rx="3" stroke={T.green} strokeWidth="1.8" fill="none" opacity="0.55"/>
+        <rect x="37" y="44" width="6" height="12" rx="1.5" fill={T.green} opacity="0.9"/>
+        <rect x="16" y="33" width="4" height="4" rx="1" fill={T.green} opacity="0.5"/>
+        <rect x="22" y="33" width="4" height="4" rx="1" fill={T.green} opacity="0.5"/>
+        <rect x="36" y="20" width="4" height="5" rx="1" fill={T.green} opacity="0.7"/>
+        <rect x="44" y="20" width="4" height="5" rx="1" fill={T.green} opacity="0.7"/>
+        <rect x="54" y="39" width="4" height="4" rx="1" fill={T.green} opacity="0.5"/>
+        <rect x="60" y="39" width="4" height="4" rx="1" fill={T.green} opacity="0.5"/>
+        <path d="M21 27 Q40 10 59 33" stroke={T.green} strokeWidth="1.5" fill="none" strokeDasharray="3 3" opacity="0.5"/>
+        <circle cx="21" cy="27" r="2.5" fill={T.green} opacity="0.8"/>
+        <circle cx="40" cy="13" r="2.8" fill={T.green}/>
+        <circle cx="59" cy="33" r="2.5" fill={T.green} opacity="0.8"/>
+      </svg>
+    );
+
+    const CGWordmark = ({ size=20 }) => (
+      <span style={{fontFamily:T.serif,fontSize:size,fontWeight:900,letterSpacing:"-0.5px",lineHeight:1}}>
+        <span style={{color:T.text}}>Common</span><span style={{color:T.green}}>Ground</span>
+      </span>
+    );
+
+    function Splash({ onDone }) {
+      const [phase,setPhase]=useState(0);
+      useEffect(()=>{
+        const t1=setTimeout(()=>setPhase(1),300);
+        const t2=setTimeout(()=>setPhase(2),900);
+        const t3=setTimeout(()=>setPhase(3),1600);
+        const t4=setTimeout(()=>onDone(),2600);
+        return()=>[t1,t2,t3,t4].forEach(clearTimeout);
+      },[]);
+      return(
+        <div style={{position:"fixed",inset:0,zIndex:999,background:T.bg,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:20}}>
+          <style>{`@keyframes pulse{0%,100%{opacity:0.3;transform:scale(0.8)}50%{opacity:1;transform:scale(1.1)}}`}</style>
+          <div style={{position:"absolute",width:300,height:300,borderRadius:"50%",background:T.greenGlow,filter:"blur(80px)",top:"30%",left:"50%",transform:"translate(-50%,-50%)",opacity:phase>=1?1:0,transition:"opacity 1s ease"}}/>
+          <div style={{opacity:phase>=1?1:0,transform:phase>=1?"scale(1)":"scale(0.7)",transition:"all 0.6s cubic-bezier(0.34,1.56,0.64,1)"}}><CGMark size={88}/></div>
+          <div style={{opacity:phase>=2?1:0,transform:phase>=2?"translateY(0)":"translateY(12px)",transition:"all 0.5s ease",textAlign:"center"}}>
+            <CGWordmark size={32}/>
+            <div style={{fontSize:11,color:T.muted,letterSpacing:"0.18em",textTransform:"uppercase",marginTop:6}}>Connected Living</div>
+          </div>
+          <div style={{display:"flex",gap:6,marginTop:12,opacity:phase>=3?1:0,transition:"opacity 0.4s ease"}}>
+            {[0,1,2].map(i=><div key={i} style={{width:6,height:6,borderRadius:"50%",background:T.green,animation:"pulse 1s ease-in-out infinite",animationDelay:`${i*0.2}s`}}/>)}
+          </div>
+        </div>
+      );
+    }
+
+    const UNITS=["101","102","201","202","301","302","303"];
+    const FLOOR_LABELS={"1":"1st Floor","2":"2nd Floor","3":"3rd Floor"};
+
+    // ── UPDATE RENT HERE EACH YEAR ────────────────
+    const UNIT_CONFIG={
+      "101":{type:"3 Bedroom",rent:1590},
+      "102":{type:"3 Bedroom",rent:1590},
+      "201":{type:"3 Bedroom",rent:1590},
+      "202":{type:"3 Bedroom",rent:1590},
+      "301":{type:"1 Bedroom",rent:1100},
+      "302":{type:"1 Bedroom",rent:1100},
+      "303":{type:"1 Bedroom",rent:1100},
+    };
+    const getRent=(unit)=>UNIT_CONFIG[unit]?.rent||1100;
+    const getType=(unit)=>UNIT_CONFIG[unit]?.type||"Unit";
+
+    const INIT_FORUMS=[
+      {id:1,author:"Marcus T.",unit:"201",time:"2h ago",title:"Laundry room schedule",body:"Hey neighbors, can we coordinate laundry times? I suggest floors 1 & 2 mornings, floor 3 evenings.",replies:[{author:"Priya K.",unit:"301",text:"Works for me!",time:"1h ago"}],likes:4},
+      {id:2,author:"Sandra L.",unit:"102",time:"1d ago",title:"Package room access",body:"The package room code was changed. New code from the manager is 4821.",replies:[],likes:2},
+      {id:3,author:"Diego M.",unit:"303",time:"5h ago",title:"Parking spot question",body:"Does anyone know if we can request a specific parking spot? Mine is far from the entrance.",replies:[],likes:1},
+    ];
+    const INIT_MESSAGES=[
+      {id:1,from:"tenant",text:"The kitchen faucet has been dripping for 3 days. Please send maintenance.",time:"Mon 9:14 AM",read:true},
+      {id:2,from:"manager",text:"Thanks for reporting! I'll have someone there Tuesday between 10-12. Works for you?",time:"Mon 11:02 AM",read:true},
+      {id:3,from:"tenant",text:"Tuesday works, thanks!",time:"Mon 11:20 AM",read:true},
+    ];
+    const TRANSACTIONS=[
+      {id:1,date:"Mar 1, 2025",desc:"Rent – March",status:"paid"},
+      {id:2,date:"Feb 1, 2025",desc:"Rent – February",status:"paid"},
+      {id:3,date:"Jan 1, 2025",desc:"Rent – January",status:"paid"},
+    ];
+
+    const Icon=({d,size=20,color="currentColor",stroke=1.8})=>(
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round"><path d={d}/></svg>
+    );
+    const icons={
+      home:"M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z M9 22V12h6v10",
+      pay:"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z",
+      msg:"M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z",
+      forum:"M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2 M9 7a4 4 0 100 8 4 4 0 000-8z M23 21v-2a4 4 0 00-3-3.87 M16 3.13a4 4 0 010 7.75",
+      send:"M22 2L11 13 M22 2L15 22 8.5 13.5 2 9z",
+      plus:"M12 5v14M5 12h14",
+      check:"M20 6L9 17l-5-5",
+      alert:"M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z M12 9v4M12 17h.01",
+      back:"M19 12H5M12 5l-7 7 7 7",
+      link:"M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71 M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71",
+      person:"M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2 M12 3a4 4 0 100 8 4 4 0 000-8z",
+      phone:"M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z",
+      mail:"M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z M22 6l-10 7L2 6",
+    };
+
+    const initials=(name)=>name?name.split(" ").map(w=>w[0]).join("").toUpperCase().slice(0,2):"?";
+    const Badge=({color,children})=><span style={{background:color+"22",color,fontSize:11,fontWeight:700,padding:"2px 8px",borderRadius:20,letterSpacing:"0.05em"}}>{children}</span>;
+    const Card=({children,style:s={},onClick})=><div onClick={onClick} style={{background:T.card,border:`1px solid ${T.border}`,borderRadius:16,padding:20,cursor:onClick?"pointer":"default",transition:"border-color 0.2s",...s}}>{children}</div>;
+    const Input=({value,onChange,placeholder,multiline,type="text",style:s={}})=>multiline?
+      <textarea value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} rows={3} style={{width:"100%",background:T.surface,border:`1px solid ${T.border}`,borderRadius:10,padding:"10px 14px",color:T.text,fontSize:14,resize:"none",outline:"none",boxSizing:"border-box",...s}}/>:
+      <input type={type} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} style={{width:"100%",background:T.surface,border:`1px solid ${T.border}`,borderRadius:10,padding:"10px 14px",color:T.text,fontSize:14,outline:"none",boxSizing:"border-box",...s}}/>;
+    const Btn=({children,onClick,variant="primary",small,icon,disabled})=>{
+      const base={display:"inline-flex",alignItems:"center",gap:6,border:"none",borderRadius:10,fontWeight:700,cursor:disabled?"not-allowed":"pointer",transition:"all 0.18s",fontSize:small?13:14,padding:small?"7px 14px":"11px 22px",opacity:disabled?0.45:1};
+      const variants={primary:{background:`linear-gradient(135deg,${T.green},#2aaa72)`,color:"#071a0e",boxShadow:`0 4px 20px ${T.greenGlow}`},ghost:{background:"transparent",color:T.muted,border:`1px solid ${T.border}`},green:{background:T.greenDim,color:T.green,border:`1px solid ${T.green}44`},danger:{background:"#F76F6F15",color:T.red,border:`1px solid ${T.red}33`}};
+      return <button onClick={onClick} disabled={disabled} style={{...base,...variants[variant]}}>{icon&&icon}{children}</button>;
+    };
+
+    function UnitSelect({tenantProfiles,onSelect}){
+      return(
+        <div style={{minHeight:"100vh",background:T.bg,display:"flex",flexDirection:"column",alignItems:"center",padding:"40px 20px 60px"}}>
+          <style>{`@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}`}</style>
+          <div style={{position:"fixed",width:280,height:280,borderRadius:"50%",background:T.greenGlow,filter:"blur(70px)",top:"15%",left:"50%",transform:"translateX(-50%)",pointerEvents:"none"}}/>
+          <div style={{animation:"fadeUp 0.5s ease both",textAlign:"center",marginBottom:32}}>
+            <CGMark size={56}/>
+            <div style={{marginTop:12}}><CGWordmark size={26}/></div>
+            <div style={{fontSize:13,color:T.muted,marginTop:6}}>33 Cottage St</div>
+          </div>
+          <div style={{animation:"fadeUp 0.5s 0.1s ease both",width:"100%",maxWidth:400}}>
+            <div style={{fontSize:12,color:T.muted,fontWeight:700,letterSpacing:"0.14em",textAlign:"center",marginBottom:24}}>TAP YOUR UNIT NUMBER TO GET STARTED</div>
+            {["1","2","3"].map(floor=>(
+              <div key={floor} style={{marginBottom:24}}>
+                <div style={{fontSize:11,color:T.green,fontWeight:700,letterSpacing:"0.12em",marginBottom:10,paddingLeft:2}}>{FLOOR_LABELS[floor]}</div>
+                <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
+                  {UNITS.filter(u=>u.startsWith(floor)).map(unit=>{
+                    const profile=tenantProfiles[unit];
+                    const has=profile&&profile.firstName;
+                    return(
+                      <div key={unit} onClick={()=>onSelect(unit)} style={{background:has?T.greenDim:T.card,border:`1.5px solid ${has?T.green+"55":T.border}`,borderRadius:16,padding:"16px 14px",cursor:"pointer",transition:"all 0.18s",display:"flex",alignItems:"center",gap:12}}>
+                        <div style={{width:46,height:46,borderRadius:13,flexShrink:0,background:has?`linear-gradient(135deg,${T.green},#2aaa72)`:T.faint,display:"flex",alignItems:"center",justifyContent:"center",fontSize:has?14:17,fontWeight:900,color:has?"#071a0e":T.muted,fontFamily:T.serif}}>
+                          {has?initials(`${profile.firstName} ${profile.lastName}`):unit}
+                        </div>
+                        <div>
+                          <div style={{fontSize:15,fontWeight:800,color:T.text,fontFamily:T.serif,lineHeight:1.2}}>Unit {unit}</div>
+                          <div style={{fontSize:11,color:T.muted,marginTop:1}}>{getType(unit)}</div>
+                          {has?<div style={{fontSize:12,color:T.green,fontWeight:600,marginTop:2}}>{profile.firstName} {profile.lastName}</div>:<div style={{fontSize:11,color:T.muted,marginTop:2}}>Tap to set up</div>}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+            <div style={{textAlign:"center",fontSize:12,color:T.muted,marginTop:8,lineHeight:1.7}}>Select your unit to create your tenant profile.<br/>Your info is only shared with your property manager.</div>
+          </div>
+        </div>
+      );
+    }
+
+    function TenantSetup({unit,existing,onSave,onBack}){
+      const [firstName,setFirstName]=useState(existing?.firstName||"");
+      const [lastName,setLastName]=useState(existing?.lastName||"");
+      const [phone,setPhone]=useState(existing?.phone||"");
+      const [email,setEmail]=useState(existing?.email||"");
+      const [moveIn,setMoveIn]=useState(existing?.moveIn||"");
+      const [leaseEnd,setLeaseEnd]=useState(existing?.leaseEnd||"");
+      const [emergency,setEmergency]=useState(existing?.emergency||"");
+      const [saved,setSaved]=useState(false);
+      const isNew=!existing?.firstName;
+      const handleSave=()=>{
+        if(!firstName.trim()||!lastName.trim())return;
+        onSave({firstName:firstName.trim(),lastName:lastName.trim(),phone,email,moveIn,leaseEnd,emergency});
+        setSaved(true);setTimeout(()=>setSaved(false),1800);
+      };
+      return(
+        <div style={{minHeight:"100vh",background:T.bg,paddingBottom:40}}>
+          <div style={{position:"sticky",top:0,zIndex:10,background:T.bg+"f0",backdropFilter:"blur(14px)",borderBottom:`1px solid ${T.border}`,padding:"14px 18px",display:"flex",alignItems:"center",gap:12}}>
+            <button onClick={onBack} style={{background:"none",border:"none",cursor:"pointer",padding:4,display:"flex",alignItems:"center"}}><Icon d={icons.back} size={22} color={T.green}/></button>
+            <div style={{flex:1}}>
+              <div style={{fontFamily:T.serif,fontSize:18,fontWeight:900,color:T.text}}>Unit {unit}</div>
+              <div style={{fontSize:11,color:T.muted}}>33 Cottage St · {getType(unit)} · {isNew?"Create Profile":"Edit Profile"}</div>
+            </div>
+            <CGMark size={28}/>
+          </div>
+          <div style={{maxWidth:480,margin:"0 auto",padding:"24px 16px",display:"flex",flexDirection:"column",gap:18}}>
+            <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:10,paddingBottom:4}}>
+              <div style={{width:76,height:76,borderRadius:"50%",background:firstName?`linear-gradient(135deg,${T.green},#2aaa72)`:T.faint,display:"flex",alignItems:"center",justifyContent:"center",fontSize:26,fontWeight:900,color:firstName?"#071a0e":T.muted,fontFamily:T.serif,transition:"all 0.3s",border:`3px solid ${firstName?T.green+"55":T.border}`}}>
+                {firstName?initials(`${firstName} ${lastName}`):unit}
+              </div>
+              <div style={{fontSize:13,color:firstName?T.text:T.muted,fontWeight:firstName?700:400}}>{firstName?`${firstName} ${lastName}`.trim():"Your name appears here"}</div>
+            </div>
+            <Card>
+              <div style={{fontSize:11,color:T.muted,fontWeight:700,letterSpacing:"0.1em",marginBottom:14}}>YOUR NAME *</div>
+              <div style={{display:"flex",flexDirection:"column",gap:10}}>
+                <div><div style={{fontSize:12,color:T.muted,marginBottom:4}}>First Name</div><Input value={firstName} onChange={setFirstName} placeholder="e.g. Jamie"/></div>
+                <div><div style={{fontSize:12,color:T.muted,marginBottom:4}}>Last Name</div><Input value={lastName} onChange={setLastName} placeholder="e.g. Rivera"/></div>
+              </div>
+            </Card>
+            <Card>
+              <div style={{fontSize:11,color:T.muted,fontWeight:700,letterSpacing:"0.1em",marginBottom:14}}>CONTACT INFO</div>
+              <div style={{display:"flex",flexDirection:"column",gap:12}}>
+                <div><div style={{fontSize:12,color:T.muted,marginBottom:4}}>Phone Number</div><Input value={phone} onChange={setPhone} placeholder="(555) 000-0000" type="tel"/></div>
+                <div><div style={{fontSize:12,color:T.muted,marginBottom:4}}>Email Address</div><Input value={email} onChange={setEmail} placeholder="you@email.com" type="email"/></div>
+              </div>
+            </Card>
+            <Card>
+              <div style={{fontSize:11,color:T.muted,fontWeight:700,letterSpacing:"0.1em",marginBottom:14}}>LEASE DETAILS</div>
+              <div style={{display:"flex",flexDirection:"column",gap:12}}>
+                <div><div style={{fontSize:12,color:T.muted,marginBottom:4}}>Move-In Date</div><Input value={moveIn} onChange={setMoveIn} placeholder="MM/DD/YYYY"/></div>
+                <div><div style={{fontSize:12,color:T.muted,marginBottom:4}}>Lease End Date</div><Input value={leaseEnd} onChange={setLeaseEnd} placeholder="MM/DD/YYYY"/></div>
+              </div>
+            </Card>
+            <Card>
+              <div style={{fontSize:11,color:T.muted,fontWeight:700,letterSpacing:"0.1em",marginBottom:12}}>EMERGENCY CONTACT</div>
+              <Input value={emergency} onChange={setEmergency} placeholder="e.g. Mom – (555) 111-2222"/>
+            </Card>
+            <Btn onClick={handleSave} disabled={!firstName.trim()||!lastName.trim()} icon={<Icon d={saved?icons.check:icons.person} size={16} color="#071a0e" stroke={saved?2.5:1.8}/>}>
+              {saved?"Profile Saved! ✓":isNew?"Create My Profile":"Save Changes"}
+            </Btn>
+            {!isNew&&<Btn onClick={onBack} variant="ghost">← Back to App</Btn>}
+            <div style={{fontSize:11,color:T.muted,textAlign:"center",lineHeight:1.7}}>Your information is only shared with your property manager at 33 Cottage St.</div>
+          </div>
+        </div>
+      );
+    }
+
+    function Dashboard({setTab,tenant,unit}){
+      const amount=getRent(unit);
+      const unitType=getType(unit);
+      const daysLeft=5;
+      return(
+        <div style={{display:"flex",flexDirection:"column",gap:18}}>
+          <div style={{background:"linear-gradient(145deg,#0D2518 0%,#071A10 100%)",borderRadius:22,padding:24,position:"relative",overflow:"hidden",border:`1px solid ${T.green}33`}}>
+            <div style={{position:"absolute",top:-40,right:-40,width:180,height:180,borderRadius:"50%",background:T.greenGlow,filter:"blur(30px)"}}/>
+            <div style={{fontSize:11,color:T.green,fontWeight:700,letterSpacing:"0.14em",marginBottom:8}}>NEXT PAYMENT DUE</div>
+            <div style={{fontSize:42,fontWeight:900,color:"#fff",fontFamily:T.serif,letterSpacing:"-1.5px",lineHeight:1}}>${amount.toLocaleString()}</div>
+            <div style={{color:T.muted,fontSize:13,marginTop:6}}>Due April 1, 2025 &nbsp;·&nbsp;<span style={{color:T.gold,fontWeight:600}}>{daysLeft} days left</span></div>
+            <div style={{marginTop:18}}><Btn onClick={()=>setTab("pay")} icon={<Icon d={icons.send} size={15} color="#071a0e"/>}>Pay Rent Now</Btn></div>
+          </div>
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
+            {[{label:"Unit",value:unit,sub:unitType+" · 33 Cottage St"},{label:"Lease Ends",value:tenant.leaseEnd||"—",sub:tenant.leaseEnd?"":"Not set yet"},{label:"Open Requests",value:"1",sub:"Maintenance"},{label:"Forum Posts",value:"8",sub:"This month"}].map(s=>(
+              <Card key={s.label} style={{padding:16}}>
+                <div style={{fontSize:10,color:T.muted,fontWeight:700,letterSpacing:"0.1em",marginBottom:6}}>{s.label.toUpperCase()}</div>
+                <div style={{fontSize:22,fontWeight:900,color:T.text,fontFamily:T.serif}}>{s.value}</div>
+                <div style={{fontSize:12,color:T.muted}}>{s.sub}</div>
+              </Card>
+            ))}
+          </div>
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
+            {[{label:"Send Message",tab:"messages",icon:icons.msg,color:T.green},{label:"Building Forum",tab:"forum",icon:icons.forum,color:"#7BCFB8"},{label:"Pay Rent",tab:"pay",icon:icons.pay,color:T.gold},{label:"Link Bank",tab:"bank",icon:icons.link,color:"#A8D5B5"}].map(n=>(
+              <Card key={n.tab} onClick={()=>setTab(n.tab)} style={{padding:16,cursor:"pointer"}}>
+                <div style={{width:42,height:42,borderRadius:13,background:n.color+"22",display:"flex",alignItems:"center",justifyContent:"center",marginBottom:10}}><Icon d={n.icon} size={18} color={n.color}/></div>
+                <div style={{fontSize:13,fontWeight:700,color:T.text}}>{n.label}</div>
+              </Card>
+            ))}
+          </div>
+          <Card>
+            <div style={{fontSize:12,fontWeight:700,color:T.muted,letterSpacing:"0.1em",marginBottom:14}}>RECENT PAYMENTS</div>
+            {TRANSACTIONS.map(t=>(
+              <div key={t.id} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"11px 0",borderBottom:`1px solid ${T.border}`}}>
+                <div><div style={{fontSize:13,fontWeight:600,color:T.text}}>{t.desc}</div><div style={{fontSize:11,color:T.muted}}>{t.date}</div></div>
+                <div style={{display:"flex",alignItems:"center",gap:8}}>
+                  <span style={{fontSize:14,fontWeight:800,color:T.green,fontFamily:T.serif}}>${amount.toLocaleString()}</span>
+                  <Badge color={T.green}>Paid</Badge>
+                </div>
+              </div>
+            ))}
+          </Card>
+        </div>
+      );
+    }
+
+    const CHARGE_DEFS=[
+      {id:"rent",label:"Monthly Rent",required:true,color:"#3EC98E"},
+      {id:"parking",label:"Parking Fee",required:false,color:"#7BCFB8",defaultAmt:75},
+      {id:"pet",label:"Pet Fee",required:false,color:"#F5A442",defaultAmt:50},
+      {id:"fine",label:"Fine / Fee",required:false,color:"#F76F6F",defaultAmt:0},
+    ];
+
+    function PayRent({unit}){
+      const unitRent=getRent(unit);
+      const unitType=getType(unit);
+      const [charges,setCharges]=useState(CHARGE_DEFS.reduce((acc,c)=>({...acc,[c.id]:{enabled:c.required,amount:c.id==="rent"?unitRent:(c.defaultAmt||0)}}),{}));
+      const [method,setMethod]=useState(null);
+      const [note,setNote]=useState("");
+      const [sent,setSent]=useState(false);
+      const [loading,setLoading]=useState(false);
+      const toggleCharge=(id)=>{if(CHARGE_DEFS.find(c=>c.id===id).required)return;setCharges(prev=>({...prev,[id]:{...prev[id],enabled:!prev[id].enabled}}));};
+      const updateAmount=(id,val)=>{setCharges(prev=>({...prev,[id]:{...prev[id],amount:parseFloat(val)||0}}));};
+      const total=CHARGE_DEFS.reduce((sum,c)=>charges[c.id].enabled?sum+(charges[c.id].amount||0):sum,0);
+
+      if(sent)return(
+        <div style={{display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",minHeight:420,gap:18,textAlign:"center"}}>
+          <style>{`@keyframes popIn{from{transform:scale(0.5);opacity:0}to{transform:scale(1);opacity:1}}`}</style>
+          <div style={{width:80,height:80,borderRadius:"50%",background:T.greenDim,border:`2px solid ${T.green}44`,display:"flex",alignItems:"center",justifyContent:"center",animation:"popIn 0.4s cubic-bezier(0.34,1.56,0.64,1)"}}><Icon d={icons.check} size={36} color={T.green} stroke={2.5}/></div>
+          <div style={{fontFamily:T.serif,fontSize:28,fontWeight:900,color:T.text}}>Payment Sent!</div>
+          <div style={{color:T.muted,fontSize:14,lineHeight:1.7}}>Your <span style={{color:T.green,fontWeight:700}}>${total.toLocaleString()}</span> {method==="wire"?"wire transfer":"ACH payment"} is being processed.</div>
+          <Card style={{width:"100%",textAlign:"left"}}>
+            <div style={{fontSize:11,color:T.muted,fontWeight:700,letterSpacing:"0.1em",marginBottom:12}}>PAYMENT BREAKDOWN</div>
+            {CHARGE_DEFS.filter(c=>charges[c.id].enabled).map(c=>(
+              <div key={c.id} style={{display:"flex",justifyContent:"space-between",padding:"9px 0",borderBottom:`1px solid ${T.border}`}}>
+                <span style={{fontSize:13,color:T.text}}>{c.label}</span>
+                <span style={{fontSize:13,fontWeight:700,color:c.color}}>${(charges[c.id].amount||0).toLocaleString()}</span>
+              </div>
+            ))}
+            <div style={{display:"flex",justifyContent:"space-between",padding:"12px 0 0"}}>
+              <span style={{fontSize:14,fontWeight:800,color:T.text}}>Total Paid</span>
+              <span style={{fontSize:14,fontWeight:900,color:T.green,fontFamily:T.serif}}>${total.toLocaleString()}</span>
+            </div>
+          </Card>
+          <Btn onClick={()=>setSent(false)} variant="ghost">Make Another Payment</Btn>
+        </div>
+      );
+
+      return(
+        <div style={{display:"flex",flexDirection:"column",gap:18}}>
+          <div style={{fontFamily:T.serif,fontSize:24,fontWeight:900,color:T.text}}>Pay Rent</div>
+          <Card>
+            <div style={{fontSize:11,color:T.muted,fontWeight:700,letterSpacing:"0.1em",marginBottom:4}}>CHARGES DUE — APRIL 2025</div>
+            <div style={{fontSize:12,color:T.green,fontWeight:600,marginBottom:14}}>Unit {unit} · {unitType}</div>
+            {CHARGE_DEFS.map(c=>{
+              const active=charges[c.id].enabled;
+              return(
+                <div key={c.id} style={{marginBottom:12}}>
+                  <div onClick={()=>toggleCharge(c.id)} style={{display:"flex",alignItems:"center",gap:12,padding:"12px 14px",borderRadius:12,border:`1.5px solid ${active?c.color+"55":T.border}`,background:active?c.color+"0D":T.surface,cursor:c.required?"default":"pointer",transition:"all 0.18s",marginBottom:active?8:0}}>
+                    <div style={{width:22,height:22,borderRadius:"50%",border:`2px solid ${active?c.color:T.border}`,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+                      {active&&<div style={{width:10,height:10,borderRadius:"50%",background:c.color}}/>}
+                    </div>
+                    <div style={{flex:1}}>
+                      <div style={{fontSize:14,fontWeight:700,color:active?T.text:T.muted}}>{c.label}</div>
+                      {!active&&!c.required&&<div style={{fontSize:11,color:T.muted}}>Tap to add</div>}
+                      {c.required&&<div style={{fontSize:11,color:T.muted}}>Required</div>}
+                    </div>
+                    {active&&<div style={{fontFamily:T.serif,fontSize:16,fontWeight:900,color:c.color}}>${(charges[c.id].amount||0).toLocaleString()}</div>}
+                  </div>
+                  {active&&(
+                    <div style={{display:"flex",alignItems:"center",gap:10,padding:"0 4px"}}>
+                      <div style={{fontSize:12,color:T.muted,whiteSpace:"nowrap"}}>Amount ($)</div>
+                      <div style={{position:"relative",flex:1}}>
+                        <span style={{position:"absolute",left:12,top:"50%",transform:"translateY(-50%)",color:c.color,fontWeight:800,fontFamily:T.serif}}>$</span>
+                        <input value={charges[c.id].amount} onChange={e=>updateAmount(c.id,e.target.value)} disabled={c.id==="rent"} style={{width:"100%",background:T.surface,border:`1px solid ${c.color}44`,borderRadius:10,padding:"9px 12px 9px 26px",color:T.text,fontSize:16,fontFamily:T.serif,fontWeight:800,outline:"none",boxSizing:"border-box",opacity:c.id==="rent"?0.7:1}}/>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+            <div style={{borderTop:`1px solid ${T.border}`,marginTop:8,paddingTop:14,display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+              <div>
+                <div style={{fontSize:11,color:T.muted,fontWeight:700,letterSpacing:"0.1em"}}>TOTAL DUE</div>
+                <div style={{fontSize:11,color:T.muted,marginTop:2}}>{CHARGE_DEFS.filter(c=>charges[c.id].enabled).length} charges selected</div>
+              </div>
+              <div style={{fontFamily:T.serif,fontSize:32,fontWeight:900,color:T.green}}>${total.toLocaleString()}</div>
+            </div>
+          </Card>
+          <Input value={note} onChange={setNote} placeholder="Note to manager (optional)"/>
+          <Card>
+            <div style={{fontSize:11,color:T.muted,fontWeight:700,letterSpacing:"0.1em",marginBottom:14}}>PAYMENT METHOD</div>
+            {[{id:"ach",label:"ACH Bank Transfer",sub:"Free · 2–3 business days",color:T.green},{id:"wire",label:"Wire Transfer",sub:"$15 fee · Same business day",color:T.gold}].map(m=>(
+              <div key={m.id} onClick={()=>setMethod(m.id)} style={{display:"flex",alignItems:"center",gap:14,padding:"14px 16px",borderRadius:12,border:`2px solid ${method===m.id?m.color:T.border}`,background:method===m.id?m.color+"10":T.surface,cursor:"pointer",transition:"all 0.18s",marginBottom:10}}>
+                <div style={{width:22,height:22,borderRadius:"50%",border:`2px solid ${method===m.id?m.color:T.border}`,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+                  {method===m.id&&<div style={{width:10,height:10,borderRadius:"50%",background:m.color}}/>}
+                </div>
+                <div><div style={{fontSize:14,fontWeight:700,color:T.text}}>{m.label}</div><div style={{fontSize:12,color:T.muted}}>{m.sub}</div></div>
+              </div>
+            ))}
+          </Card>
+          <Btn onClick={()=>{setLoading(true);setTimeout(()=>{setLoading(false);setSent(true);},1800);}} disabled={!method||loading||total===0} icon={<Icon d={icons.send} size={15} color="#071a0e"/>}>
+            {loading?"Processing…":`Send $${total.toLocaleString()}`}
+          </Btn>
+          <div style={{textAlign:"center",fontSize:12,color:T.muted}}>🔒 256-bit bank-level encryption</div>
+        </div>
+      );
+    }
+
+    function Messages({tenant,unit}){
+      const [msgs,setMsgs]=useState(INIT_MESSAGES);
+      const [input,setInput]=useState("");
+      const [category,setCategory]=useState("maintenance");
+      const bottomRef=useRef();
+      useEffect(()=>{bottomRef.current?.scrollIntoView({behavior:"smooth"});},[msgs]);
+      const send=()=>{
+        if(!input.trim())return;
+        setMsgs(m=>[...m,{id:Date.now(),from:"tenant",text:input,time:"Just now",read:true}]);
+        setInput("");
+        setTimeout(()=>{setMsgs(m=>[...m,{id:Date.now()+1,from:"manager",text:"Thanks for your message — we're on it and will follow up shortly.",time:"Just now",read:true}]);},1200);
+      };
+      return(
+        <div style={{display:"flex",flexDirection:"column",gap:0,height:"calc(100vh - 180px)",maxHeight:620}}>
+          <div style={{fontFamily:T.serif,fontSize:24,fontWeight:900,color:T.text,marginBottom:14}}>Messages</div>
+          <div style={{display:"flex",gap:8,marginBottom:14,flexWrap:"wrap"}}>
+            {["maintenance","billing","general","noise"].map(c=>(
+              <button key={c} onClick={()=>setCategory(c)} style={{padding:"5px 14px",borderRadius:20,border:`1px solid ${category===c?T.green:T.border}`,background:category===c?T.greenDim:"transparent",color:category===c?T.green:T.muted,fontSize:12,fontWeight:600,cursor:"pointer",textTransform:"capitalize",transition:"all 0.18s"}}>{c}</button>
+            ))}
+          </div>
+          <div style={{flex:1,overflowY:"auto",display:"flex",flexDirection:"column",gap:10,paddingBottom:8}}>
+            {msgs.map(m=>(
+              <div key={m.id} style={{display:"flex",justifyContent:m.from==="tenant"?"flex-end":"flex-start"}}>
+                <div style={{maxWidth:"78%",background:m.from==="tenant"?`linear-gradient(135deg,${T.green},#2aaa72)`:T.card,borderRadius:m.from==="tenant"?"16px 16px 4px 16px":"16px 16px 16px 4px",padding:"10px 14px",border:`1px solid ${m.from==="tenant"?T.green+"44":T.border}`}}>
+                  {m.from==="manager"&&<div style={{fontSize:10,color:T.green,fontWeight:700,letterSpacing:"0.1em",marginBottom:4}}>PROPERTY MANAGER</div>}
+                  <div style={{fontSize:14,color:m.from==="tenant"?"#071a0e":T.text,lineHeight:1.55,fontWeight:m.from==="tenant"?600:400}}>{m.text}</div>
+                  <div style={{fontSize:11,color:m.from==="tenant"?"rgba(7,26,14,0.6)":T.muted,marginTop:4}}>{m.time}</div>
+                </div>
+              </div>
+            ))}
+            <div ref={bottomRef}/>
+          </div>
+          <div style={{display:"flex",gap:10,paddingTop:12,borderTop:`1px solid ${T.border}`}}>
+            <Input value={input} onChange={setInput} placeholder={`${category.charAt(0).toUpperCase()+category.slice(1)} message…`} style={{flex:1}}/>
+            <Btn onClick={send} disabled={!input.trim()} icon={<Icon d={icons.send} size={14} color="#071a0e"/>}>Send</Btn>
+          </div>
+        </div>
+      );
+    }
+
+    function Forum({tenant,unit}){
+      const [forums,setForums]=useState(INIT_FORUMS);
+      const [view,setView]=useState(null);
+      const [showNew,setShowNew]=useState(false);
+      const [newTitle,setNewTitle]=useState("");
+      const [newBody,setNewBody]=useState("");
+      const [reply,setReply]=useState("");
+      const post=forums.find(p=>p.id===view);
+      const addPost=()=>{
+        if(!newTitle.trim()||!newBody.trim())return;
+        const a=`${tenant.firstName} ${tenant.lastName[0]}.`;
+        setForums(f=>[{id:Date.now(),author:a,unit,time:"Just now",title:newTitle,body:newBody,replies:[],likes:0},...f]);
+        setNewTitle("");setNewBody("");setShowNew(false);
+      };
+      const addReply=()=>{
+        if(!reply.trim())return;
+        const a=`${tenant.firstName} ${tenant.lastName[0]}.`;
+        setForums(f=>f.map(p=>p.id===view?{...p,replies:[...p.replies,{author:a,unit,text:reply,time:"Just now"}]}:p));
+        setReply("");
+      };
+      if(post)return(
+        <div style={{display:"flex",flexDirection:"column",gap:14}}>
+          <button onClick={()=>setView(null)} style={{display:"flex",alignItems:"center",gap:6,background:"none",border:"none",color:T.green,cursor:"pointer",fontSize:13,fontWeight:700,padding:0}}><Icon d={icons.back} size={16} color={T.green}/> Back to Forum</button>
+          <Card>
+            <div style={{fontFamily:T.serif,fontSize:20,fontWeight:900,color:T.text,marginBottom:8}}>{post.title}</div>
+            <div style={{fontSize:12,color:T.muted,marginBottom:14}}>{post.author} · Unit {post.unit} · {post.time}</div>
+            <div style={{fontSize:14,color:T.text,lineHeight:1.75}}>{post.body}</div>
+          </Card>
+          <div style={{fontSize:11,color:T.muted,fontWeight:700,letterSpacing:"0.1em"}}>REPLIES ({post.replies.length})</div>
+          {post.replies.map((r,i)=>(
+            <Card key={i} style={{padding:14}}>
+              <div style={{fontSize:11,color:T.green,fontWeight:700,marginBottom:4}}>{r.author} · Unit {r.unit} · {r.time}</div>
+              <div style={{fontSize:14,color:T.text}}>{r.text}</div>
+            </Card>
+          ))}
+          <div style={{display:"flex",gap:10}}>
+            <Input value={reply} onChange={setReply} placeholder="Write a reply…" style={{flex:1}}/>
+            <Btn onClick={addReply} disabled={!reply.trim()} small icon={<Icon d={icons.send} size={13} color="#071a0e"/>}>Reply</Btn>
+          </div>
+        </div>
+      );
+      return(
+        <div style={{display:"flex",flexDirection:"column",gap:14}}>
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+            <div style={{fontFamily:T.serif,fontSize:24,fontWeight:900,color:T.text}}>Forum</div>
+            <Btn onClick={()=>setShowNew(!showNew)} small variant="green" icon={<Icon d={icons.plus} size={14} color={T.green}/>}>New Post</Btn>
+          </div>
+          <Card style={{padding:"12px 16px"}}>
+            <div style={{fontSize:11,color:T.muted,fontWeight:700,letterSpacing:"0.1em",marginBottom:8}}>33 COTTAGE ST — ALL UNITS</div>
+            <div style={{display:"flex",flexWrap:"wrap",gap:6}}>
+              {UNITS.map(u=><span key={u} style={{padding:"4px 12px",borderRadius:20,background:u===unit?T.green:T.greenDim,border:`1px solid ${T.green}33`,fontSize:12,fontWeight:700,color:u===unit?"#071a0e":T.green}}>{u===unit?`${u} (You)`:u}</span>)}
+            </div>
+          </Card>
+          {showNew&&(
+            <Card>
+              <div style={{fontSize:11,color:T.muted,fontWeight:700,letterSpacing:"0.1em",marginBottom:12}}>NEW POST — Unit {unit}</div>
+              <div style={{display:"flex",flexDirection:"column",gap:10}}>
+                <Input value={newTitle} onChange={setNewTitle} placeholder="Post title"/>
+                <Input value={newBody} onChange={setNewBody} placeholder="What's on your mind?" multiline/>
+                <div style={{display:"flex",gap:8}}>
+                  <Btn onClick={addPost} disabled={!newTitle.trim()||!newBody.trim()} small>Post</Btn>
+                  <Btn onClick={()=>setShowNew(false)} small variant="ghost">Cancel</Btn>
+                </div>
+              </div>
+            </Card>
+          )}
+          {forums.map(p=>(
+            <Card key={p.id} onClick={()=>setView(p.id)} style={{cursor:"pointer"}}>
+              <div style={{fontFamily:T.serif,fontSize:16,fontWeight:700,color:T.text,marginBottom:6}}>{p.title}</div>
+              <div style={{fontSize:13,color:T.muted,marginBottom:12,lineHeight:1.6}}>{p.body.slice(0,90)}…</div>
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+                <div style={{fontSize:11,color:T.muted}}>{p.author} · Unit {p.unit} · {p.time}</div>
+                <div style={{display:"flex",gap:12,fontSize:12,color:T.muted}}><span>💬 {p.replies.length}</span><span>🌱 {p.likes}</span></div>
+              </div>
+            </Card>
+          ))}
+        </div>
+      );
+    }
+
+    function BankLink(){
+      const [step,setStep]=useState(0);
+      const [bankName,setBankName]=useState("");
+      const [routing,setRouting]=useState("");
+      const [account,setAccount]=useState("");
+      const [accountType,setAccountType]=useState("checking");
+      const [linked,setLinked]=useState(false);
+      const [loading,setLoading]=useState(false);
+      const banks=["Chase","Bank of America","Wells Fargo","Citi","US Bank","Capital One","PNC","TD Bank"];
+      if(linked)return(
+        <div style={{display:"flex",flexDirection:"column",gap:16}}>
+          <div style={{fontFamily:T.serif,fontSize:24,fontWeight:900,color:T.text}}>Linked Account</div>
+          <Card style={{border:`1px solid ${T.green}44`}}>
+            <div style={{display:"flex",gap:14,alignItems:"center"}}>
+              <div style={{width:52,height:52,borderRadius:16,background:T.greenDim,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><Icon d={icons.check} size={26} color={T.green} stroke={2.5}/></div>
+              <div>
+                <div style={{fontSize:16,fontWeight:700,color:T.text}}>{bankName}</div>
+                <div style={{fontSize:13,color:T.muted}}>{accountType==="checking"?"Checking":"Savings"} ···· {account.slice(-4)}</div>
+                <div style={{fontSize:12,color:T.green,marginTop:3,fontWeight:700}}>✓ Verified & Active</div>
+              </div>
+            </div>
+          </Card>
+          <Card>
+            <div style={{fontSize:11,color:T.muted,fontWeight:700,letterSpacing:"0.1em",marginBottom:12}}>ENABLED PAYMENT METHODS</div>
+            {[{label:"ACH Transfer",sub:"Free · 2–3 business days",color:T.green},{label:"Wire Transfer",sub:"$15 fee · Same business day",color:T.gold},{label:"Auto-Pay",sub:"Rent paid automatically each month",color:"#7BCFB8"}].map(o=>(
+              <div key={o.label} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"12px 0",borderBottom:`1px solid ${T.border}`}}>
+                <div><div style={{fontSize:14,fontWeight:600,color:T.text}}>{o.label}</div><div style={{fontSize:12,color:T.muted}}>{o.sub}</div></div>
+                <Badge color={o.color}>Enabled</Badge>
+              </div>
+            ))}
+          </Card>
+          <Btn onClick={()=>{setLinked(false);setStep(0);setBankName("");setRouting("");setAccount("");}} variant="ghost">Update Bank Account</Btn>
+        </div>
+      );
+      return(
+        <div style={{display:"flex",flexDirection:"column",gap:18}}>
+          <div style={{fontFamily:T.serif,fontSize:24,fontWeight:900,color:T.text}}>Link Bank Account</div>
+          <div style={{display:"flex",background:T.surface,borderRadius:12,padding:4}}>
+            {["Select Bank","Account Info","Verify"].map((s,i)=>(
+              <div key={i} style={{flex:1,textAlign:"center",padding:"8px 4px",borderRadius:10,background:step===i?T.card:"transparent",fontSize:12,fontWeight:700,color:step===i?T.green:T.muted,transition:"all 0.2s"}}>{step>i?"✓ ":""}{s}</div>
+            ))}
+          </div>
+          {step===0&&(
+            <Card>
+              <div style={{fontSize:11,color:T.muted,fontWeight:700,letterSpacing:"0.1em",marginBottom:12}}>SELECT YOUR BANK</div>
+              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
+                {banks.map(b=><button key={b} onClick={()=>{setBankName(b);setStep(1);}} style={{padding:"12px",borderRadius:10,border:`1px solid ${T.border}`,background:T.surface,color:T.text,fontSize:13,fontWeight:600,cursor:"pointer",transition:"all 0.18s",textAlign:"left"}}>{b}</button>)}
+              </div>
+              <div style={{marginTop:10}}>
+                <Input value={bankName} onChange={v=>setBankName(v)} placeholder="Or type your bank name…"/>
+                {bankName&&!banks.includes(bankName)&&<div style={{marginTop:8}}><Btn onClick={()=>setStep(1)} small>Continue with {bankName}</Btn></div>}
+              </div>
+            </Card>
+          )}
+          {step===1&&(
+            <Card>
+              <div style={{fontSize:11,color:T.muted,fontWeight:700,letterSpacing:"0.1em",marginBottom:12}}>{bankName.toUpperCase()} — ACCOUNT DETAILS</div>
+              <div style={{display:"flex",flexDirection:"column",gap:12}}>
+                <div>
+                  <div style={{fontSize:12,color:T.muted,marginBottom:6}}>Account Type</div>
+                  <div style={{display:"flex",gap:8}}>{["checking","savings"].map(t=><button key={t} onClick={()=>setAccountType(t)} style={{flex:1,padding:"10px",borderRadius:10,border:`1px solid ${accountType===t?T.green:T.border}`,background:accountType===t?T.greenDim:"transparent",color:accountType===t?T.green:T.muted,fontSize:13,fontWeight:700,cursor:"pointer",textTransform:"capitalize",transition:"all 0.18s"}}>{t}</button>)}</div>
+                </div>
+                <div><div style={{fontSize:12,color:T.muted,marginBottom:4}}>Routing Number</div><Input value={routing} onChange={setRouting} placeholder="9-digit routing number"/></div>
+                <div><div style={{fontSize:12,color:T.muted,marginBottom:4}}>Account Number</div><Input value={account} onChange={setAccount} placeholder="Account number"/></div>
+                <div style={{display:"flex",gap:8}}><Btn onClick={()=>setStep(0)} variant="ghost" small>Back</Btn><Btn onClick={()=>setStep(2)} disabled={routing.length<9||account.length<4} small>Continue</Btn></div>
+              </div>
+            </Card>
+          )}
+          {step===2&&(
+            <Card>
+              <div style={{fontSize:11,color:T.muted,fontWeight:700,letterSpacing:"0.1em",marginBottom:14}}>REVIEW & CONFIRM</div>
+              {[{label:"Bank",val:bankName},{label:"Type",val:accountType==="checking"?"Checking":"Savings"},{label:"Routing",val:"···· "+routing.slice(-4)},{label:"Account",val:"···· "+account.slice(-4)}].map(r=>(
+                <div key={r.label} style={{display:"flex",justifyContent:"space-between",padding:"11px 0",borderBottom:`1px solid ${T.border}`}}>
+                  <span style={{fontSize:13,color:T.muted}}>{r.label}</span>
+                  <span style={{fontSize:13,fontWeight:700,color:T.text}}>{r.val}</span>
+                </div>
+              ))}
+              <div style={{marginTop:14,padding:12,borderRadius:10,background:T.gold+"10",border:`1px solid ${T.gold}33`,display:"flex",gap:8}}>
+                <Icon d={icons.alert} size={16} color={T.gold}/>
+                <div style={{fontSize:12,color:T.gold,lineHeight:1.6}}>Your account will be linked for ACH and wire transfers. Details are encrypted and never shared with third parties.</div>
+              </div>
+              <div style={{marginTop:14,display:"flex",gap:8}}>
+                <Btn onClick={()=>setStep(1)} variant="ghost" small>Back</Btn>
+                <Btn onClick={()=>{setLoading(true);setTimeout(()=>{setLoading(false);setLinked(true);},2000);}} disabled={loading} icon={<Icon d={icons.link} size={14} color="#071a0e"/>}>{loading?"Linking…":"Link Account"}</Btn>
+              </div>
+            </Card>
+          )}
+        </div>
+      );
+    }
+
+    // localStorage helpers
+    const loadData=(key,fallback)=>{try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback;}catch(e){return fallback;}};
+    const saveData=(key,val)=>{try{localStorage.setItem(key,JSON.stringify(val));}catch(e){}};
+
+    function App(){
+      const [splashDone,setSplashDone]=useState(false);
+      const [selectedUnit,setSelectedUnit]=useState(()=>loadData("cg_unit",null));
+      const [showSetup,setShowSetup]=useState(false);
+      const [tenantProfiles,setTenantProfiles]=useState(()=>loadData("cg_profiles",{}));
+      const [tab,setTab]=useState(()=>loadData("cg_tab","home"));
+
+      useEffect(()=>{saveData("cg_unit",selectedUnit);},[selectedUnit]);
+      useEffect(()=>{saveData("cg_profiles",tenantProfiles);},[tenantProfiles]);
+      useEffect(()=>{saveData("cg_tab",tab);},[tab]);
+
+      const handleUnitSelect=(unit)=>{setSelectedUnit(unit);setShowSetup(true);};
+      const handleProfileSave=(profile)=>{const u={...tenantProfiles,[selectedUnit]:profile};setTenantProfiles(u);saveData("cg_profiles",u);setShowSetup(false);setTab("home");};
+      const handleBack=()=>{setShowSetup(false);if(!tenantProfiles[selectedUnit]?.firstName)setSelectedUnit(null);};
+      const handleSwitchUnit=()=>{setSelectedUnit(null);setShowSetup(false);setTab("home");};
+
+      const tenant=tenantProfiles[selectedUnit]||{};
+      const isInApp=selectedUnit&&!showSetup&&tenant.firstName;
+
+      const tabs=[
+        {id:"home",label:"Home",icon:"M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z M9 22V12h6v10"},
+        {id:"pay",label:"Pay",icon:"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"},
+        {id:"messages",label:"Messages",icon:"M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"},
+        {id:"forum",label:"Forum",icon:"M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2 M9 7a4 4 0 100 8 4 4 0 000-8z M23 21v-2a4 4 0 00-3-3.87 M16 3.13a4 4 0 010 7.75"},
+        {id:"bank",label:"Bank",icon:"M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71 M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"},
+      ];
+
+      const screens={
+        home:<Dashboard setTab={setTab} tenant={tenant} unit={selectedUnit}/>,
+        pay:<PayRent unit={selectedUnit}/>,
+        messages:<Messages tenant={tenant} unit={selectedUnit}/>,
+        forum:<Forum tenant={tenant} unit={selectedUnit}/>,
+        bank:<BankLink/>,
+      };
+
+      return(
+        <div style={{minHeight:"100vh",background:T.bg,color:T.text}}>
+          {!splashDone&&<Splash onDone={()=>setSplashDone(true)}/>}
+          {splashDone&&!selectedUnit&&!showSetup&&<UnitSelect tenantProfiles={tenantProfiles} onSelect={handleUnitSelect}/>}
+          {splashDone&&showSetup&&<TenantSetup unit={selectedUnit} existing={tenantProfiles[selectedUnit]} onSave={handleProfileSave} onBack={handleBack}/>}
+          {splashDone&&isInApp&&(
+            <>
+              <div style={{position:"sticky",top:0,zIndex:10,background:T.bg+"f0",backdropFilter:"blur(14px)",borderBottom:`1px solid ${T.border}`,padding:"12px 18px",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+                <div style={{display:"flex",alignItems:"center",gap:10}}>
+                  <CGMark size={32}/>
+                  <div>
+                    <CGWordmark size={17}/>
+                    <div style={{fontSize:10,color:T.muted,letterSpacing:"0.06em"}}>33 Cottage St · Unit {selectedUnit}</div>
+                  </div>
+                </div>
+                <div style={{display:"flex",alignItems:"center",gap:8}}>
+                  <button onClick={()=>setShowSetup(true)} style={{background:"none",border:"none",cursor:"pointer",padding:0}}>
+                    <div style={{width:38,height:38,borderRadius:"50%",background:`linear-gradient(135deg,${T.green},#2aaa72)`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:14,fontWeight:900,color:"#071a0e",fontFamily:T.serif}}>
+                      {initials(`${tenant.firstName} ${tenant.lastName}`)}
+                    </div>
+                  </button>
+                  <button onClick={handleSwitchUnit} style={{background:T.faint,border:`1px solid ${T.border}`,borderRadius:8,padding:"5px 9px",cursor:"pointer",fontSize:10,fontWeight:700,color:T.muted}}>Switch</button>
+                </div>
+              </div>
+              <div style={{maxWidth:480,margin:"0 auto",padding:"20px 16px 90px"}}>{screens[tab]}</div>
+              <div style={{position:"fixed",bottom:0,left:0,right:0,background:T.surface+"f8",backdropFilter:"blur(18px)",borderTop:`1px solid ${T.border}`,display:"flex",justifyContent:"space-around",padding:"10px 0 max(10px,env(safe-area-inset-bottom))",zIndex:20}}>
+                {tabs.map(t=>{
+                  const active=tab===t.id;
+                  return(
+                    <button key={t.id} onClick={()=>setTab(t.id)} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:4,background:"none",border:"none",cursor:"pointer",padding:"4px 12px",color:active?T.green:T.muted,transition:"color 0.18s",position:"relative"}}>
+                      {active&&<div style={{position:"absolute",top:-10,left:"50%",transform:"translateX(-50%)",width:32,height:2,borderRadius:2,background:T.green}}/>}
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={t.icon}/></svg>
+                      <span style={{fontSize:10,fontWeight:700}}>{t.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          )}
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+  </script>
+</body>
+</html>
